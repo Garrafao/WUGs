@@ -123,6 +123,7 @@ if __name__ == '__main__':
         runtimes = []
         for i in range(iters):
             clusters, cluster_stats = cluster_correlation_search(G_clean, s = s, max_iter = max_iter, initial = initial) # rather good performance: 2000, 50000
+            print('loss:', cluster_stats['loss'])
             initial = clusters
             runtimes.append(cluster_stats['runtime'])
         cluster_stats['runtime'] = np.sum(runtimes)    

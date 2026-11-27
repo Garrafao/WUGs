@@ -1,6 +1,5 @@
  # Define input folder
-dir=data/semantic_relations/sem_rel
-***unten validieren, es könnten, müssen aber nicht Fehler auftreten.
+dir=data/persiawug
 
 # Remove previous data from release folder
 outdir=$dir/release

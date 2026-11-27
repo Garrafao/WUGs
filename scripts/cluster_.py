@@ -210,5 +210,5 @@ def extract_majority_label(labels, threshold):
     if len(majority_labels) > 0:
         label = np.random.choice(majority_labels)
     else:
-        label = np.NaN  
+        label = np.nan  
     return label

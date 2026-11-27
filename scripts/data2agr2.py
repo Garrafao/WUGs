@@ -53,6 +53,7 @@ lemmas = ['full'] + list(lemma2combos.keys())
 lemma2combos['full'] = list(set(combo2annotator2judgment_global.keys()))
     
 for lemma in lemmas:
+    #print(lemma)
     combo2annotator2judgment = {c:combo2annotator2judgment_global[c] for c in lemma2combos[lemma]}
     #print(combo2annotator2judgment)
     combo2judgments = defaultdict(lambda: [])
@@ -139,6 +140,7 @@ for lemma in lemmas:
     # Prepare repeated dictionary
     agreements_intra = {}
     for annotator, number2values in annotator2number2judgments_repeated.items():
+        #print(annotator)
         for i, values in number2values.items():
             #print(values, i)
             annotator2judgments_repeated = {annotator+'_'+str(i)+'_'+str(j):[row[j] for row in values] for j in range(i)}
@@ -148,6 +150,8 @@ for lemma in lemmas:
     #print(agreements_intra).pl    
     limit = 50
     for metric in agreements_intra:
+        if 'mean_others' in metric:
+            continue
         for i, s in enumerate(sorted(agreements_intra[metric].keys(), reverse=True)):
             if i==limit:
                 break
@@ -176,9 +180,9 @@ for lemma in lemmas:
     general_stats = {'data':lemma}
     stats.append(general_stats | agree_stats)    
 
-    
+fieldnames = list(dict.fromkeys(key for row in stats for key in row))   
 # Export stats
 with open(output_file, 'w') as f:  
-    w = csv.DictWriter(f, stats[0].keys(), delimiter='\t', quoting = csv.QUOTE_NONE)
+    w = csv.DictWriter(f, fieldnames, delimiter='\t', quoting = csv.QUOTE_NONE, restval="nan")
     w.writeheader()
     w.writerows(stats)
